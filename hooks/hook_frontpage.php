@@ -19,7 +19,7 @@ function logpeek_hook_frontpage(array &$links): void
         'text' => [
             'en' => 'SimpleSAMLphp logs access (Log peek)',
             'no' => 'Vis simpleSAMLphp log',
-            'hu' => 'Naplókivonat (Log peek)'
+            'hu' => 'Naplókivonat (Log peek)',
         ],
     ];
 }
