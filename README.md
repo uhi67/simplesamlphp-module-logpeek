@@ -31,6 +31,13 @@ Copy the configuration template from the module `config/module_logpeek.php.dist`
 Change log
 ----------
 
+1.3.0 (2026-12-13)
+
+- SimpleSAMLphp 2.5 compatibility (Symfony 7.4, simplesamlphp/assert 2.x)
+- Minimum PHP version is 8.3
+- CI: PHPStan instead of Psalm, super-linter removed, dependency advisories do not block
+- Coding style and static analysis fixes
+
 1.2.1 (2026-01-07)
 
 - Added CSS class to log entries
