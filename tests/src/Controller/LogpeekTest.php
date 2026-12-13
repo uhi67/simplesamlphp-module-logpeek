@@ -23,13 +23,13 @@ use function unlink;
 #[CoversClass(Controller\Logpeek::class)]
 class LogpeekTest extends TestCase
 {
-    /** @var Configuration */
+    /** @var \SimpleSAML\Configuration */
     protected Configuration $config;
 
-    /** @var Session */
+    /** @var \SimpleSAML\Session */
     protected Session $session;
 
-    /** @var Auth */
+    /** @var \SimpleSAML\Utils\Auth */
     protected Auth $authUtils;
 
     /** @var string */
@@ -43,6 +43,9 @@ class LogpeekTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // SimpleSAMLphp builds the current URL from it (no web server in the test)
+        $_SERVER['REQUEST_URI'] = '/';
 
         $this->session = Session::getSessionFromRequest();
 
@@ -79,7 +82,7 @@ class LogpeekTest extends TestCase
             Configuration::loadFromArray(
                 [
                     'logfile' => $this->tmpfile,
-                    'lines'   => 1500,
+                    'lines' => 1500,
 
                     // Read block size. 8192 is max, limited by fread.
                     'blocksz' => 8192,

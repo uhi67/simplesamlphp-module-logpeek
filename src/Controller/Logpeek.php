@@ -30,17 +30,18 @@ use function preg_match;
  */
 class Logpeek
 {
-    /** @var Configuration */
+    /** @var \SimpleSAML\Configuration */
     protected Configuration $config;
 
-    /** @var Configuration */
+    /** @var \SimpleSAML\Configuration */
     protected Configuration $moduleConfig;
 
-    /** @var Session */
+    /** @var \SimpleSAML\Session */
     protected Session $session;
 
-    /** @var Auth */
+    /** @var \SimpleSAML\Utils\Auth */
     protected Auth $authUtils;
+
     protected bool $authorized;
 
 
@@ -49,7 +50,7 @@ class Logpeek
      *
      * It initializes the global configuration and session for the controllers implemented here.
      *
-     * @throws Exception
+     * @throws \Exception
      */
     public function __construct()
     {
@@ -103,7 +104,7 @@ class Logpeek
     /**
      * Inject the \SimpleSAML\Utils\Auth dependency.
      *
-     * @param Auth $authUtils
+     * @param \SimpleSAML\Utils\Auth $authUtils
      */
     public function setAuthUtils(Auth $authUtils): void
     {
@@ -114,10 +115,10 @@ class Logpeek
     /**
      * Main index controller.
      *
-     * @param Request $request The current request.
+     * @param \Symfony\Component\HttpFoundation\Request $request The current request.
      *
-     * @return Template
-     * @throws Exception
+     * @return \SimpleSAML\XHTML\Template
+     * @throws \Exception
      */
     public function main(Request $request): Template
     {
@@ -167,11 +168,11 @@ class Logpeek
 
 
     /**
-     * @param ReverseRead $objFile
+     * @param \SimpleSAML\Module\logpeek\File\ReverseRead $objFile
      * @param string $tag
      * @param int $cut
      * @return array
-     * @throws Exception
+     * @throws \Exception
      */
     private function logFilter(ReverseRead $objFile, string $tag, int $cut): array
     {

@@ -65,7 +65,7 @@ class ReverseRead
      *
      * @param string $fileUrl Path and filename to file to be read
      * @param int $blockSize File read block size in byte
-     * @throws Exception
+     * @throws \Exception
      */
     public function __construct(string $fileUrl, int $blockSize = 8192)
     {
