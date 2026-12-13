@@ -74,8 +74,6 @@ jobs:
   security:
     name: Security checks
     runs-on: [ubuntu-latest]
-    # Informational only: advisories of the dependencies must not block the module's CI
-    continue-on-error: true
     steps:
       - name: Setup PHP, with composer and extensions
         # https://github.com/shivammathur/setup-php
@@ -105,14 +103,16 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-progress --prefer-dist --optimize-autoloader
 
+      # Informational only: advisories of the dependencies (e.g. SimpleSAMLphp's) must not fail the module's CI,
+      # they are reported as warning annotations
       - name: Security check for locked dependencies
-        run: composer audit
+        run: composer audit || echo "::warning title=composer audit::The dependencies have security advisories, see the log"
 
       - name: Update Composer dependencies
         run: composer update --no-progress --prefer-dist --optimize-autoloader
 
       - name: Security check for updated dependencies
-        run: composer audit
+        run: composer audit || echo "::warning title=composer audit::The dependencies have security advisories, see the log"
 
   unit-tests-linux:
     name: "Unit tests, PHP ${{ matrix.php-versions }}, ${{ matrix.operating-system }}"
@@ -219,6 +219,11 @@ jobs:
           path: $COMPOSER_CACHE
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
+
+      # 7-Zip refuses to extract the symlinks in the simplesamlphp dist zip ("Dangerous link path"),
+      # without it Composer falls back to another extractor
+      - name: Disable 7-Zip for Composer
+        run: Remove-Item -Force C:\ProgramData\Chocolatey\bin\7z.exe -ErrorAction SilentlyContinue
 
       - name: Install Composer dependencies
         run: composer install --no-progress --prefer-dist --optimize-autoloader --ignore-platform-req=ext-posix
