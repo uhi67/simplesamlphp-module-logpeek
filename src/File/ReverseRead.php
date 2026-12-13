@@ -49,7 +49,7 @@ class ReverseRead
     /** @var int */
     private int $fileMtime;
 
-    /** @var array Array containing file lines */
+    /** @var string[] Array containing file lines */
     private array $content;
 
     /** @var string Leftover before first complete line */
@@ -173,17 +173,14 @@ class ReverseRead
                     $buff = substr($buff, 1);
                     $this->remainder = '';
                 }
-            } while (($buff !== false) && ($eolPos === false));
+            } while ($eolPos === false);
 
             $this->content = explode("\n", $buff);
             $this->readPointer = count($this->content);
         }
 
-        if (count($this->content) > 0) {
-            return $this->content[--$this->readPointer];
-        } else {
-            return false;
-        }
+        // The content is never empty here: explode() returns at least one element
+        return $this->content[--$this->readPointer];
     }
 
 
@@ -198,12 +195,10 @@ class ReverseRead
         $pos = 0;
         $cnt = 0;
         // Holder på inntill antall ønskede linjer eller vi ikke finner flere linjer
-        /** @psalm-suppress PossiblyFalseArgument */
         while ($cnt < $exit && ($pos = strpos($haystack, $needle, $pos)) !== false) {
             $pos++;
             $cnt++;
         }
-        /** @psalm-var int|false $pos */
         return ($pos === false) ? false : substr($haystack, $pos, strlen($haystack));
     }
 
@@ -211,7 +206,7 @@ class ReverseRead
     /**
      * FIXME: This function has some error, do not use before auditing and testing
      * @param int $lines
-     * @return array
+     * @return string[]
      */
     public function getTail(int $lines = 10): array
     {

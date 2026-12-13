@@ -26,7 +26,7 @@ use function preg_match;
  *
  * This class serves the different views available in the module.
  *
- * @package simplesamlphp/simplesamlphp-module-logpeek
+ * @package uhi67/simplesamlphp-module-logpeek
  */
 class Logpeek
 {
@@ -171,7 +171,7 @@ class Logpeek
      * @param \SimpleSAML\Module\logpeek\File\ReverseRead $objFile
      * @param string $tag
      * @param int $cut
-     * @return array
+     * @return string[]
      * @throws \Exception
      */
     private function logFilter(ReverseRead $objFile, string $tag, int $cut): array
